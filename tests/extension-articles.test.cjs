@@ -1067,7 +1067,7 @@ test('content.js falls back to longformRichTextComponent innerText when no data-
 });
 
 test('background.js /v1/author hydration upgrades a cached preview when server holds full article', async () => {
-  const fullText = 'Title\n\n' + 'Complete longform article stored in Molino SQLite cache. '.repeat(25);
+  const fullText = 'Title\n\n' + 'Complete longform article stored in server score cache. '.repeat(25);
   const fetchImpl = async (url, opts) => {
     if (url.endsWith('/v1/score')) {
       const body = JSON.parse(opts.body);

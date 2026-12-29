@@ -2,6 +2,12 @@
 
 SpamGram is an open-source Chrome extension and lightweight HTTP inference server that estimates whether public posts on X (`x.com`) are likely human-written or AI-generated, highlights token-level AI/human spans on click, and summarizes scored posts on public profile pages.
 
+## Live Public Endpoints
+
+- **Inference API:** `https://spamgram-production.up.railway.app`
+- **Health Check:** `https://spamgram-production.up.railway.app/health`
+- **Privacy Policy:** `https://spamgram-production.up.railway.app/privacy`
+
 ## Repository Layout
 
 - `extension/` — Standalone Manifest V3 Chrome extension (plain JS/HTML/CSS, no bundler required).

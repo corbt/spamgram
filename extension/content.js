@@ -18,7 +18,7 @@
   const PROFILE_CARD_ID = 'sg-profile-card';
   const POPOVER_ID = 'sg-popover';
 
-  // Client-side eligibility + high-confidence icon thresholds matching Molino's r5a3 server.
+  // Client-side eligibility + high-confidence icon thresholds matching the SpamGram server.
   const MIN_SCORABLE_CHARS = 45;
   const MIN_SCORABLE_WORDS = 10;
   const HIGH_CONF_AI_MIN_ALIGNED = 0.015;
@@ -1578,7 +1578,7 @@
     const eligible = cached && !stalePreview ? !!cached.scorable : isEligibleText(tweet.text);
 
     articleMeta.set(article, tweet);
-    // Only send scorable posts to Molino; too-short posts quietly display the muted circle-minus icon.
+    // Only send scorable posts to the server; too-short posts quietly display the muted circle-minus icon.
     if (eligible && (!cached || stalePreview) && autoScoreEnabled && !failedIds.has(tweet.id)) {
       if (stalePreview) {
         visibleObserver.unobserve(article);

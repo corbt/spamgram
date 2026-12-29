@@ -9,7 +9,7 @@ const readExt = (name) => readFileSync(join(__dirname, '../extension', name), 'u
 test('public extension has zero personal Molino/Tailscale references or training-data copy', () => {
   for (const file of ['manifest.json', 'background.js', 'content.js', 'hook.js', 'popup.html', 'popup.js', 'PRIVACY.md']) {
     const src = readExt(file);
-    assert.ok(!src.includes('molino'), `${file} must not reference molino`);
+    assert.ok(!/molino/i.test(src), `${file} must not reference molino`);
     assert.ok(!src.includes('tail613e8a'), `${file} must not reference personal tailnet`);
     assert.ok(!src.includes('8445'), `${file} must not reference personal port 8445`);
   }
