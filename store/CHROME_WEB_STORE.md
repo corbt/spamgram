@@ -6,6 +6,9 @@ Ready-to-paste metadata, disclosures, permission justifications, and verificatio
 
 ## 1. Store Listing
 
+- **Chrome Web Store Item ID:** `iljhjbgfchjjaojkkfkadjkedkjheaif`
+- **Public Store URL (once approved):** `https://chromewebstore.google.com/detail/iljhjbgfchjjaojkkfkadjkedkjheaif`
+- **Developer Console URL:** `https://chrome.google.com/webstore/devconsole/464c3ceb-833b-42bc-98e7-8d0e0dae07cc/iljhjbgfchjjaojkkfkadjkedkjheaif/edit/status`
 - **Package file:** `dist/spamgram-extension-v1.0.0.zip` (built via `./store/build_zip.sh`)
 - **Name:** `SpamGram — AI Detector for X`
 - **Short Summary (max 132 chars):**
