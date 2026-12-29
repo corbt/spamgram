@@ -1,0 +1,54 @@
+{
+  "manifest_version": 3,
+  "name": "SpamGram — AI Detector for X",
+  "short_name": "SpamGram",
+  "version": "1.0.0",
+  "description": "Scores public posts on X for AI-generation likelihood, highlights token-level AI and human spans on click, and summarizes scored posts on profile pages.",
+  "permissions": [
+    "storage"
+  ],
+  "host_permissions": [
+    "https://spamgram-api.up.railway.app/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_title": "SpamGram AI Detector",
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icons/16.png",
+      "32": "icons/32.png"
+    }
+  },
+  "icons": {
+    "16": "icons/16.png",
+    "32": "icons/32.png",
+    "48": "icons/48.png",
+    "128": "icons/128.png"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://x.com/*"
+      ],
+      "js": [
+        "hook.js"
+      ],
+      "run_at": "document_start",
+      "world": "MAIN"
+    },
+    {
+      "matches": [
+        "https://x.com/*"
+      ],
+      "js": [
+        "content.js"
+      ],
+      "css": [
+        "content.css"
+      ],
+      "run_at": "document_start"
+    }
+  ]
+}

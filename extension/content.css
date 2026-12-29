@@ -1,0 +1,447 @@
+/* SpamGram AI Detector for X — passive pills, native inline profile card & anchored details popover */
+
+#sg-profile-card,
+#sg-tweet-report,
+#sg-popover,
+.sg-tweet-pill {
+  --sg-ink: light-dark(#0f1419, #e7e9ea);
+  --sg-muted: light-dark(#536471, #8b98a5);
+  --sg-line: light-dark(rgb(15 20 25 / .12), rgb(255 255 255 / .14));
+  --sg-card: light-dark(#ffffff, #16181c);
+  --sg-raised: light-dark(#f7f9f9, #202327);
+  --sg-accent: light-dark(#1d9bf0, #3987e5);
+}
+
+/* ---- Per-tweet calm status icon (green human+✓, orange bot, muted gray for neutral states) ---- */
+
+.sg-tweet-pill {
+  all: unset;
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  margin-right: 2px;
+  border-radius: 999px;
+  color: light-dark(#6b7785, #71767b);
+  background: transparent;
+  cursor: pointer;
+  user-select: none;
+  align-self: center;
+  flex-shrink: 0;
+  transition: background .14s, color .14s, opacity .14s, transform .12s;
+}
+
+.sg-tweet-pill svg {
+  display: block;
+  pointer-events: none;
+}
+
+.sg-tweet-pill:hover {
+  background: light-dark(rgb(15 20 25 / .07), rgb(255 255 255 / .10));
+}
+
+/* Neutral muted-gray states (non-distracting) */
+.sg-tweet-pill[data-sg-level="uncertain"] {
+  color: light-dark(#6b7785, #71767b);
+  opacity: .88;
+}
+
+.sg-tweet-pill[data-sg-level="too_short"] {
+  color: light-dark(#6b7785, #71767b);
+  opacity: .52;
+}
+.sg-tweet-pill[data-sg-level="too_short"]:hover {
+  opacity: .92;
+}
+
+.sg-tweet-pill[data-sg-level="idle"] {
+  color: light-dark(#6b7785, #71767b);
+  opacity: .62;
+}
+.sg-tweet-pill[data-sg-level="idle"]:hover {
+  opacity: .92;
+}
+
+.sg-tweet-pill[data-sg-level="pending"] {
+  color: light-dark(#6b7785, #71767b);
+  opacity: .68;
+}
+.sg-tweet-pill[data-sg-level="pending"]:hover {
+  opacity: .92;
+}
+
+.sg-tweet-pill[data-sg-level="error"] {
+  color: light-dark(#6b7785, #71767b);
+  opacity: .85;
+}
+
+/* Only high-confidence verdicts get Pangram color:
+   High-confidence Bot = Pangram orange (#FF5400 / #E0532A)
+   High-confidence Human = Pangram green (#2F8A52 / #34D399) */
+
+.sg-tweet-pill[data-sg-level="bot"] {
+  color: light-dark(#e0532a, #ff6328);
+  background: light-dark(rgb(255 84 0 / .11), rgb(255 84 0 / .16));
+}
+.sg-tweet-pill[data-sg-level="bot"]:hover {
+  background: light-dark(rgb(255 84 0 / .19), rgb(255 84 0 / .26));
+}
+
+.sg-tweet-pill[data-sg-level="human"] {
+  color: light-dark(#2f8a52, #34d399);
+}
+.sg-tweet-pill[data-sg-level="human"]:hover {
+  background: light-dark(rgb(47 138 82 / .12), rgb(52 211 153 / .15));
+}
+
+.sg-tweet-pill[data-sg-active="true"] {
+  box-shadow: 0 0 0 2px var(--sg-accent);
+}
+
+/* Account summary above the profile timeline */
+#sg-profile-card, #sg-popover {
+  --sg-hover: light-dark(rgb(15 20 25 / .04), rgb(239 243 244 / .07));
+  --sg-tone: var(--sg-muted);
+  box-sizing: border-box;
+  color: var(--sg-ink);
+  font: 14px/1.3 TwitterChirp, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+#sg-profile-card {
+  width: calc(100% - 32px);
+  min-height: 70px;
+  margin: 6px 16px 10px;
+  padding: 12px 14px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-align: left;
+  background: transparent;
+  border-radius: 16px;
+  border: 1px solid var(--sg-line);
+  cursor: pointer;
+  font-variant-numeric: tabular-nums;
+}
+
+#sg-profile-card:hover { background: var(--sg-hover); }
+.sg-count-total { display: none; }
+.sg-chevron { color: var(--sg-muted); width: 18px; flex-shrink: 0; }
+
+#sg-popover {
+  position: fixed;
+  margin: auto;
+  padding: 0;
+  inset: 0;
+  border: 0;
+  border-radius: 16px;
+  width: min(550px, calc(100% - 24px));
+  max-width: none;
+  max-height: none;
+  background: light-dark(#fff, #000);
+  overflow: hidden;
+}
+
+#sg-popover::backdrop { background: light-dark(rgb(0 0 0 / .4), rgb(91 112 131 / .45)); }
+.sg-profile-panel {
+  display: flex;
+  flex-direction: column;
+  max-height: min(660px, calc(100dvh - 40px));
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+
+.sg-pop-head {
+  display: flex;
+  align-items: center;
+  min-height: 54px;
+  gap: 6px;
+  padding: 0 16px 0 6px;
+  flex-shrink: 0;
+}
+
+.sg-pop-head strong {
+  flex: 1;
+  font-size: 18px;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  overflow: hidden;
+}
+
+#sg-popover [data-sg-copy-card] {
+  flex-shrink: 0;
+  border: 1px solid var(--sg-line);
+  padding: 6px 14px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+#sg-popover .sg-checkers { flex: none; border-bottom: 1px solid var(--sg-line); }
+#sg-popover .sg-result { flex-shrink: 0; border-bottom: 1px solid var(--sg-line); }
+#sg-popover .sg-list { overflow-y: auto; overscroll-behavior: contain; }
+#sg-popover [data-sg-switch-replies] {
+  display: block;
+  padding: 12px 16px;
+  color: var(--sg-accent);
+  text-decoration: none;
+  border-bottom: 1px solid var(--sg-line);
+}
+#sg-popover [data-sg-switch-replies]:hover { text-decoration: underline; }
+.sg-item { padding: 10px 16px 13px; }
+.sg-item + .sg-item { border-top: 1px solid var(--sg-line); }
+.sg-item:hover { background: var(--sg-hover); }
+.sg-item-top {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 26px;
+  color: var(--sg-muted);
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.sg-item-top > span { overflow: hidden; text-overflow: ellipsis; }
+.sg-item-top svg { color: var(--sg-tone); flex-shrink: 0; }
+.sg-item-top strong { color: var(--sg-ink); margin-right: 4px; }
+.sg-item-top b { margin-left: auto; color: var(--sg-ink); }
+.sg-ext {
+  color: var(--sg-muted);
+  font-size: 18px;
+  padding: 0 5px;
+  text-decoration: none;
+}
+.sg-ext:hover { color: var(--sg-accent); }
+#sg-popover button[data-sg-expand] {
+  display: block;
+  width: 100%;
+  background: transparent;
+  font-size: 15px;
+  line-height: 1.4;
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+.sg-item-text {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  white-space: pre-wrap;
+  overflow: hidden;
+}
+[aria-expanded="true"] .sg-item-text { -webkit-line-clamp: unset; }
+.sg-parent {
+  display: none;
+  margin-top: 8px;
+  color: var(--sg-muted);
+  font-size: 13px;
+}
+[aria-expanded="true"] .sg-parent { display: block; }
+@media (max-width: 500px) {
+  #sg-popover { margin-bottom: 0; width: 100%; border-radius: 20px 20px 0 0; }
+  .sg-profile-panel { max-height: 88dvh; padding-bottom: env(safe-area-inset-bottom); }
+  #sg-profile-card { padding: 10px; gap: 8px; }
+  #sg-profile-card .sg-result-detail, #sg-popover .sg-result-detail { font-size: 12px; }
+  #sg-profile-card .sg-result-copy strong { font-size: 15px; }
+  #sg-profile-card .sg-chevron { width: 14px; }
+  .sg-counts { display: none; }
+  .sg-count-total { display: inline; }
+  #sg-popover .sg-checkers button { font-size: 13px; }
+}
+
+@keyframes sg-spin { to { transform: rotate(360deg); } }
+
+/* ---- Raw 5-tone token highlights directly on X's [data-testid="tweetText"] (CSS Custom Highlight API, zero DOM mutation) ---- */
+
+::highlight(sg-hl-human_strong-light) {
+  background-color: rgba(34, 139, 76, 0.30);
+}
+::highlight(sg-hl-human_mild-light) {
+  background-color: rgba(47, 158, 92, 0.14);
+}
+::highlight(sg-hl-ai_mild-light) {
+  background-color: rgba(255, 107, 36, 0.17);
+}
+::highlight(sg-hl-ai_strong-light) {
+  background-color: rgba(255, 84, 0, 0.35);
+}
+
+::highlight(sg-hl-human_strong-dark) {
+  background-color: rgba(52, 211, 153, 0.32);
+}
+::highlight(sg-hl-human_mild-dark) {
+  background-color: rgba(52, 211, 153, 0.14);
+}
+::highlight(sg-hl-ai_mild-dark) {
+  background-color: rgba(255, 115, 50, 0.19);
+}
+::highlight(sg-hl-ai_strong-dark) {
+  background-color: rgba(255, 92, 26, 0.40);
+}
+
+/* Keep the report outside X’s virtualized, sometimes transformed tweet cells. */
+#sg-tweet-report {
+  position: fixed;
+  inset: 0 auto auto 0;
+  z-index: 2147483100;
+  width: min(344px, calc(100% - 16px));
+  max-height: calc(100dvh - 16px);
+  overflow: auto;
+  overscroll-behavior: contain;
+  border-radius: 16px;
+  background: light-dark(#fff, #000);
+  box-shadow: 0 0 15px light-dark(rgb(101 119 134 / .22), rgb(255 255 255 / .19)),
+    0 0 3px light-dark(rgb(101 119 134 / .19), rgb(255 255 255 / .15));
+  font: 14px/1.3 TwitterChirp, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  color: var(--sg-ink);
+  --sg-tone: var(--sg-muted);
+  --sg-hover: light-dark(rgb(15 20 25 / .07), rgb(239 243 244 / .1));
+}
+
+:is(#sg-tweet-report, #sg-profile-card, #sg-popover .sg-result, #sg-popover .sg-item)[data-level="human"] { --sg-tone: light-dark(#00865b, #00ba7c); }
+:is(#sg-tweet-report, #sg-profile-card, #sg-popover .sg-result, #sg-popover .sg-item)[data-level="bot"] { --sg-tone: light-dark(#cb490d, #ff814a); }
+:is(#sg-tweet-report, #sg-profile-card, #sg-popover .sg-result, #sg-popover .sg-item)[data-level="mixed"] { --sg-tone: light-dark(#a36908, #ffd166); }
+
+:is(#sg-tweet-report, #sg-popover) button {
+  all: unset;
+  box-sizing: border-box;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color .15s;
+}
+
+:is(#sg-tweet-report, #sg-popover) button:hover { background-color: var(--sg-hover); }
+:is(#sg-tweet-report, #sg-popover) button:focus-visible,
+#sg-profile-card:focus-visible,
+:is(#sg-tweet-report, #sg-popover) a:focus-visible {
+  outline: 2px solid var(--sg-accent);
+  outline-offset: -2px;
+}
+
+.sg-report-head {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  border-bottom: 1px solid var(--sg-line);
+}
+
+.sg-report-name {
+  flex: 1;
+  padding-left: 16px;
+}
+
+.sg-checkers {
+  flex: 1;
+  display: flex;
+}
+
+:is(#sg-tweet-report, #sg-popover) .sg-checkers button {
+  flex: 1;
+  height: 44px;
+  color: var(--sg-muted);
+  font-weight: 500;
+}
+
+.sg-checkers button span {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 100%;
+}
+
+.sg-checkers svg { width: 15px; height: 15px; }
+:is(#sg-tweet-report, #sg-popover) .sg-checkers button[aria-pressed="true"] {
+  color: var(--sg-ink);
+  font-weight: 700;
+}
+
+.sg-checkers button[aria-pressed="true"] span::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: 4px;
+  background: #1d9bf0;
+  border-radius: 999px;
+}
+
+:is(#sg-tweet-report, #sg-popover) .sg-inline-close {
+  width: 34px;
+  height: 34px;
+  margin: 0 6px 0 4px;
+  border-radius: 50%;
+}
+
+.sg-inline-close svg { width: 18px; height: 18px; }
+
+.sg-result {
+  box-sizing: border-box;
+  min-height: 76px;
+  padding: 14px 16px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-variant-numeric: tabular-nums;
+}
+
+.sg-result-icon {
+  width: 40px;
+  height: 40px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  color: var(--sg-tone);
+  background: color-mix(in srgb, currentColor 11%, transparent);
+}
+
+.sg-result-icon svg { width: 23px; height: 23px; }
+.sg-result-copy { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.sg-result-copy strong { display: block; font-size: 16px; font-weight: 700; }
+.sg-result-detail, .sg-result-score span { color: var(--sg-muted); font-size: 13px; }
+.sg-result-detail { margin-top: 2px; }
+
+.sg-inline-author {
+  display: block;
+  text-decoration: none;
+  color: inherit;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  overflow: hidden;
+}
+
+.sg-inline-author:hover { color: var(--sg-accent); text-decoration: underline; }
+.sg-result-score { text-align: right; }
+.sg-result-score strong { display: block; font-size: 22px; line-height: 1.15; letter-spacing: -.02em; }
+
+#sg-tweet-report .sg-inline-retry {
+  border-radius: 999px;
+  padding: 6px 14px;
+  font-size: 13px;
+  font-weight: 700;
+  border: 1px solid var(--sg-line);
+}
+
+.sg-inline-spinner {
+  box-sizing: border-box;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  border: 2px solid var(--sg-line);
+  border-top-color: var(--sg-accent);
+  animation: sg-spin .75s linear infinite;
+}
+
+.sg-checkers .sg-inline-spinner { width: 15px; height: 15px; }
+@media (max-width: 350px) {
+  .sg-result { gap: 8px; padding-inline: 12px; }
+  .sg-result-icon { width: 32px; height: 32px; }
+  .sg-result-copy strong { font-size: 15px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :is(#sg-tweet-report, #sg-popover) button { transition: none; }
+  .sg-inline-spinner { animation: none; }
+}

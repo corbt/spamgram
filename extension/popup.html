@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SpamGram</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <main class="wrap">
+    <header class="head">
+      <div class="brand">
+        <img src="icons/32.png" alt="" width="24" height="24">
+        <div>
+          <h1>SpamGram</h1>
+          <p class="sub">AI Detector for X</p>
+        </div>
+      </div>
+      <span id="status-pill" class="pill" data-state="loading">Checking…</span>
+    </header>
+
+    <section class="card">
+      <div class="row">
+        <span class="label">Scored this session</span>
+        <span id="stats-val" class="val">0 posts · 0 accounts</span>
+      </div>
+      <label class="row toggle-row">
+        <span class="label">Auto-score visible public posts</span>
+        <input id="auto-score-toggle" type="checkbox" checked>
+      </label>
+      <div class="actions">
+        <button id="recheck-btn" type="button" class="btn">Refresh status</button>
+        <button id="clear-btn" type="button" class="btn">Clear session cache</button>
+      </div>
+    </section>
+
+    <section class="card note">
+      <h2>How it works &amp; privacy</h2>
+      <p>Click a post’s icon for its SpamGram score and token-level highlights. Open a public profile for an account summary.</p>
+      <p class="muted">When auto-scoring is on (or when you click a post to score it), visible public post text is sent over HTTPS to the SpamGram server for AI detection. Protected accounts are skipped, and posts are never stored for model training.</p>
+      <div class="consent-row">
+        <span class="muted">Open source on GitHub</span>
+        <a id="privacy-link" class="link-btn" href="https://spamgram-api.up.railway.app/privacy" target="_blank" rel="noopener noreferrer">Privacy Policy</a>
+      </div>
+    </section>
+
+    <details class="advanced">
+      <summary>Optional: Pangram API key</summary>
+      <div class="adv-body">
+        <p class="muted">Add your own Pangram API key to enable optional second-opinion checks inside post reports.</p>
+        <label class="field">
+          <span>Pangram API key</span>
+          <input id="pangram-key" type="password" placeholder="Enter your Pangram API key" autocomplete="off" spellcheck="false">
+        </label>
+        <div class="actions">
+          <button id="save-pangram-btn" type="button" class="btn primary">Save key</button>
+          <button id="clear-pangram-btn" type="button" class="btn">Remove key</button>
+        </div>
+        <div id="pangram-msg" class="msg" hidden></div>
+        <p class="muted">Stored locally in your browser only. Forwarded over HTTPS only when you click Pangram on a post; never stored or logged by the server.</p>
+      </div>
+    </details>
+  </main>
+  <script src="popup.js"></script>
+</body>
+</html>

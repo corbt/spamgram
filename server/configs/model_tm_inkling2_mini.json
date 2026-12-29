@@ -1,0 +1,14 @@
+{
+  "model_id": "spamgram-inkling2-mini-v1",
+  "sampler_path_env": "SPAMGRAM_TM_SAMPLER_PATH",
+  "base_model": "thinkingmachines/Inkling-2-Mini",
+  "hf_tokenizer_id": "thinkingmachines/Inkling-2-Mini",
+  "tinker_base_url": null,
+  "api_key_source": "tinker",
+  "tml_serving_supported": true,
+  "slot_v_h": 200048,
+  "slot_v_ai": 200056,
+  "echo_tag": [200010, 200004],
+  "max_doc_token_id_exclusive": 199998,
+  "disallow_tokenizer_special_tokens": false
+}

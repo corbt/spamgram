@@ -1,0 +1,17 @@
+{
+  "default_profile": "coreweave_qwen36",
+  "profiles": {
+    "coreweave_qwen36": {
+      "model_config": "model_coreweave_qwen36.json",
+      "calibration": "calibration_coreweave_qwen36.json",
+      "engine": "sampler",
+      "keepalive_interval_s": 180
+    },
+    "tm_inkling2_mini": {
+      "model_config": "model_tm_inkling2_mini.json",
+      "calibration": "calibration_tm_inkling2_mini.json",
+      "engine": "tml",
+      "keepalive_interval_s": 0
+    }
+  }
+}

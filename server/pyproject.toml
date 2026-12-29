@@ -1,0 +1,33 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "spamgram-server"
+version = "1.0.0"
+description = "Lightweight HTTP inference server for SpamGram AI detection on X"
+requires-python = ">=3.11"
+dependencies = [
+    "numpy>=1.26.0",
+    "transformers>=5.26.0",
+    "tokenizers>=0.21.0",
+    "huggingface-hub>=0.28.0",
+    "tinker>=0.40.0",
+    "tml-inference>=0.0.1",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.3.0",
+    "ruff>=0.8.0",
+]
+
+[project.scripts]
+spamgram-server = "spamgram_server.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["spamgram_server"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
