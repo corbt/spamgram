@@ -15,6 +15,7 @@ test('public extension has zero personal Molino/Tailscale references or training
   }
   const manifest = JSON.parse(readExt('manifest.json'));
   assert.equal(manifest.manifest_version, 3);
+  assert.ok(manifest.description.length <= 132, 'CWS manifest description must be <= 132 chars');
   assert.deepEqual(manifest.permissions, ['storage']);
   assert.equal(manifest.host_permissions.length, 1);
   assert.ok(manifest.host_permissions[0].startsWith('https://'));
