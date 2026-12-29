@@ -11,6 +11,8 @@ COPY server/pyproject.toml /app/server/pyproject.toml
 COPY server/spamgram_server /app/server/spamgram_server
 COPY server/configs /app/server/configs
 
+ENV SPAMGRAM_CONFIGS_DIR=/app/server/configs
+
 RUN pip install --upgrade pip && pip install /app/server
 
 # Pre-download fast tokenizers at build time so runtime startup & profile swaps are instant.

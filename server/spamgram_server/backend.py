@@ -45,7 +45,17 @@ DEFAULT_SLOT_V_AI = 200056
 DEFAULT_ECHO_TAG: tuple[int, ...] = (200010, 200004)
 SPECIAL_TOKEN_START_ID = 199998
 MAX_ECHO_TRAIN_LEN = 1022
-CONFIGS_DIR = Path(__file__).resolve().parent.parent / "configs"
+def _default_configs_dir() -> Path:
+    env_dir = os.environ.get("SPAMGRAM_CONFIGS_DIR", "").strip()
+    if env_dir:
+        return Path(env_dir)
+    pkg_dir = Path(__file__).resolve().parent / "configs"
+    if pkg_dir.is_dir():
+        return pkg_dir
+    return Path(__file__).resolve().parent.parent / "configs"
+
+
+CONFIGS_DIR = _default_configs_dir()
 
 
 @dataclass

@@ -1,0 +1,14 @@
+{
+  "model_id": "spamgram-qwen36-v1",
+  "sampler_path_env": "SPAMGRAM_COREWEAVE_SAMPLER_PATH",
+  "base_model": "Qwen/Qwen3.6-35B-A3B",
+  "hf_tokenizer_id": "Qwen/Qwen3.6-35B-A3B",
+  "tinker_base_url": "https://forge.coreweave.com/api/training/compat/tinker",
+  "api_key_source": "wandb",
+  "tml_serving_supported": false,
+  "slot_v_h": 248077,
+  "slot_v_ai": 248078,
+  "echo_tag": [248044],
+  "max_doc_token_id_exclusive": 248077,
+  "disallow_tokenizer_special_tokens": true
+}

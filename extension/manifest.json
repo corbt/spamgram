@@ -8,7 +8,7 @@
     "storage"
   ],
   "host_permissions": [
-    "https://spamgram-api.up.railway.app/*"
+    "https://spamgram-production.up.railway.app/*"
   ],
   "background": {
     "service_worker": "background.js"

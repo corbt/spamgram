@@ -2,7 +2,7 @@
 // Handles batched scoring of public X posts against the SpamGram HTTPS inference server,
 // maintains a session-scoped cache of scored posts, and optionally proxies user-initiated
 // Pangram checks using the user's own client-side Pangram API key.
-const DEFAULT_API_BASE = 'https://spamgram-api.up.railway.app';
+const DEFAULT_API_BASE = 'https://spamgram-production.up.railway.app';
 const MAX_TWEET_CACHE = 1500;
 const CACHE_VERSION = 4;
 
